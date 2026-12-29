@@ -1,0 +1,13 @@
+# Private notes
+CLAUDE.md
+private/
+
+# Documents that should not be published by accident
+*.pdf
+*.doc
+*.docx
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
