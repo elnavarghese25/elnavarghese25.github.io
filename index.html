@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elna Varghese | CFD and simulation</title>
+<meta name="description" content="Portfolio of Elna Varghese, MSc student in Computational Modelling and Simulation at TU Dresden, working on CFD and turbulent flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13203a;--soft:#4b5872;--blue:#1d4f9f;--line:#d5dce8;--tint:#f1f4f9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0}
+h1,h2,h3{font-weight:600;line-height:1.15;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,62px);line-height:1.05}
+h2{font-size:clamp(28px,2.8vw,36px)}
+h3{font-size:clamp(23px,2.1vw,28px)}
+a{color:var(--blue);text-underline-offset:4px}
+:focus-visible{outline:3px solid #7ba4e6;outline-offset:3px;border-radius:2px}
+svg,img,canvas{display:block}
+.wide{max-width:1160px;margin-inline:auto;padding-inline:max(5vw,20px)}
+
+#head{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:64px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:16px}
+nav a:first-child{margin-right:auto;font-weight:600}
+nav a:hover{color:var(--blue);text-decoration:underline}
+
+
+#page{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(#f1f6fd 0,#f8fafd 34%,#f3f8fe 66%,#d9e8fa 86%,#b4d1f5 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#string{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#string path{fill:none;stroke:var(--blue);stroke-linecap:round}
+#faint{stroke-width:2;opacity:.18}#drawn{stroke-width:3}
+.wide{position:relative}
+#hero{position:relative}#hero::before{content:"";position:absolute;z-index:-2;inset:0 0 58px;background:linear-gradient(#d3dff1,#e2ebf8)}
+#wave{position:absolute;left:0;bottom:0;width:100%;height:150px}
+#hero .wide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 4vw;align-items:center;min-height:min(84vh,760px);padding-block:32px 0}
+#face{align-self:end;justify-self:center;width:min(100%,500px);height:auto;margin-bottom:74px}
+.lead{margin-top:20px;font-size:clamp(19px,1.7vw,22px);line-height:1.5;max-width:34ch}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.act a{background:#fff;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--blue);border-radius:4px;font-weight:500;text-decoration:none}
+.act a:first-child{background:var(--blue);color:#fff}
+.act a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,6vw,84px);align-items:center;min-height:min(96vh,880px);padding-block:clamp(48px,6vw,80px)}
+.row.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.row.flip .text{order:2}
+.scene{height:clamp(230px,42vh,370px)}
+.row p{margin-top:12px;color:var(--soft);max-width:46ch}
+.stop{position:relative;z-index:2;background:#fff;border:1px solid #c9d4e6;border-radius:6px;overflow:hidden}
+.card{position:relative;z-index:2;perspective:1600px}
+.turn{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.1,.2,1)}
+.card.on .turn{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;background:#fff;border:1px solid #c9d4e6;border-radius:6px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.back{transform:rotateY(180deg)}
+.front svg,.front img{width:100%;height:auto;flex:1;aspect-ratio:3/2;object-fit:contain}
+.hint{margin-top:auto;padding:11px 24px;border-top:1px solid var(--line);color:var(--blue);font-size:16px;font-weight:500}
+.card:hover .hint{background:#eaf1fc}
+.card button{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
+h4{margin:22px 24px 0;font-size:18px;font-weight:600;line-height:1.3}
+.row .back p{margin:6px 24px 0;max-width:none;font-size:16.5px;line-height:1.5}.back p:last-of-type{padding-bottom:20px}
+.back b{display:block;font-size:44px;line-height:1.15;color:var(--blue);font-weight:600;letter-spacing:-.02em}
+.sheet{margin-block:clamp(56px,8vw,110px)}
+.sheet .stop{padding:clamp(28px,4.4vw,60px) clamp(20px,4.4vw,60px)}
+
+.group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 32px;margin-top:36px}
+.group h3{font-size:21px;line-height:1.3;padding-top:13px;border-top:2px solid var(--blue)}
+.group dl{border-top:2px solid var(--blue)}
+.group dl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding-block:13px}
+.group dl div+div{border-top:1px solid var(--line)}
+.group dt{font-weight:500}.group dd{color:var(--soft)}
+
+.paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);margin-top:36px}
+.paths h3{font-size:21px;line-height:1.3;padding-top:13px;border-top:2px solid var(--blue)}
+.paths ul{list-style:none;padding:0;margin-top:24px}
+.paths li{position:relative;padding:0 0 34px 32px}.paths li:last-child{padding-bottom:0}
+.paths li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border:2px solid var(--blue);border-radius:50%;background:#fff}
+.paths .now::before{background:var(--blue)}
+.paths li:not(:last-child)::after{content:"";position:absolute;left:6px;top:24px;bottom:-2px;width:2px;background:#c3d3ec}
+.paths h4{margin:0;font-size:19px}
+.paths p{color:var(--soft);font-size:16.5px;line-height:1.5;margin-top:10px;max-width:44ch}
+.paths .at{margin-top:3px;color:var(--ink)}.paths .when{margin-top:1px;font-size:16px}
+
+#contact{--cap:max(120px,13.5vw);--gap:clamp(44px,5vw,84px);position:relative;text-align:center;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);padding:clamp(56px,11vh,120px) 0 calc(var(--cap) + var(--gap) + 70px)}
+#contact h2{font-size:clamp(36px,4vw,50px)}
+#contact dl{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 56px;margin-top:30px}
+#contact dt{font-size:16px;color:#3d4c69}#contact dd{font-size:18px;font-weight:500;overflow-wrap:anywhere}#contact a{color:var(--ink)}
+/* Earth, its orbit line and the satellite all share one centre */
+#space{position:absolute;inset:0;overflow:clip;z-index:-1;pointer-events:none}
+#earth,#ring{position:absolute;left:50%;border-radius:50%;transform:translateX(-50%)}
+#earth{top:calc(100% - var(--cap));width:240vw;height:240vw;background:linear-gradient(#6a9fe4,#2f68bb 9%);box-shadow:0 0 0 6px rgb(255 255 255/.4),0 0 70px 20px rgb(255 255 255/.65)}
+#ring{top:calc(100% - var(--cap) - var(--gap));width:calc(240vw + 2*var(--gap));height:calc(240vw + 2*var(--gap));border:1.5px solid rgb(255 255 255/.8)}
+#rotor{position:absolute;left:50%;top:calc(100% - var(--cap) + 120vw);width:0;height:0;animation:circle 50s linear -17s infinite}
+#rotor svg{position:absolute;width:clamp(66px,6vw,92px);left:0;top:calc(-120vw - var(--gap));transform:translate(-50%,-50%)}
+@keyframes circle{from{transform:rotate(-27deg)}to{transform:rotate(27deg)}}
+@media(max-width:800px){
+  #hero .wide,.row,.row.flip,.group,.paths{grid-template-columns:minmax(0,1fr)}
+  .wide:not(nav){padding-left:38px}
+  #hero .wide{padding-block:40px 0;min-height:0}#face{width:min(100%,330px);margin:12px 0 54px}
+  nav{gap:0 22px}nav a:first-child{display:none}
+  .row{min-height:0;padding-block:36px}.row.flip .text{order:0}.scene{height:270px}
+  .group{gap:0}.group dl{border-top:1px solid var(--line);margin-top:12px}.group dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  #contact{text-align:left;padding-top:20px}#contact dl{display:block}#contact dl div{padding-block:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#rotor{animation:none;transform:rotate(9deg)}.turn{transition:none}}
+</style>
+</head>
+<body>
+<div id="head"><nav class="wide" aria-label="Main"><a href="#hero">Elna Varghese</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div>
+<div id="page">
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="string" aria-hidden="true"><path id="faint"/><path id="drawn"/><circle id="dot" r="7" fill="#1d4f9f" stroke="#fff" stroke-width="3"/></svg>
+<header id="hero"><div class="wide">
+  <div>
+    <h1>Elna Varghese</h1>
+    <p class="lead">MSc student in Computational Modelling and Simulation at TU Dresden, working on CFD and turbulent flow.</p>
+    <div class="act"><a href="mailto:elnavarghesethattil@gmail.com">Email me</a><a href="https://www.linkedin.com/in/elna-varghese/">LinkedIn</a></div>
+  </div>
+  <img id="face" data-s="0" src="elna-cutout.webp" width="1000" height="853" alt="Portrait of Elna Varghese">
+</div><svg id="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x2="0" y2="1"><stop offset=".68" stop-color="#f1f6fd"/><stop offset="1" stop-color="#f1f6fd" stop-opacity="0"/></linearGradient></defs><path d="M0 52C240 96 470 92 720 58S1190-14 1440 34V150H0Z" fill="url(#wg)"/></svg></header>
+
+<main>
+  <section class="row wide" id="work">
+    <div class="text"><h2>Projects</h2>
+      <div class="scene" data-s="2"></div>
+      <h3>Wall shear stress from sparse velocity data</h3>
+      <p>Research at TU Dresden on predicting the stress at a pipe wall from a few velocity measurements near the centre, using Fluent, ParaView and Python.</p>
+    </div>
+    <figure class="card"><div class="turn">
+      <div class="face front"><svg id="pipe" viewBox="0 0 600 400" role="img" aria-label="Drawing of a pipe velocity profile with five sample points near the centre"></svg><span class="hint">See overview and impact</span></div>
+      <div class="face back" aria-hidden="true"><h4>Overview</h4><p>Cleaning simulations need the shear stress at the pipe wall, but experiments often have no velocity data there. I tested how well five samples near the pipe centre can predict it, across 12 Fluent cases.</p><h4>Impact</h4><p><b>&lt;3%</b>difference from Fluent for smooth pipes. For rough pipes, it showed that a close velocity fit can still underestimate the wall stress by 21%.</p><span class="hint">Back to picture</span></div>
+    </div><button type="button" aria-expanded="false" aria-label="Overview and impact: Wall shear stress from sparse velocity data"></button></figure>
+  </section>
+  <section class="row wide flip">
+    <div class="text">
+      <div class="scene" data-s="1"></div>
+      <h3>Dimpled wind turbine blades</h3>
+      <p>Bachelor's thesis on how surface dimples affect the lift and drag of a turbine blade, designed in SolidWorks and simulated in Fluent.</p>
+    </div>
+    <figure class="card"><div class="turn">
+      <div class="face front"><svg id="mesh" viewBox="0 0 600 400" role="img" aria-label="Drawing of a dimpled NACA 4412 blade section in a mesh"></svg><span class="hint">See overview and impact</span></div>
+      <div class="face back" aria-hidden="true"><h4>Overview</h4><p>I designed more than 20 NACA 4412 blade variants with different dimple shapes and positions, then compared their lift and drag in Fluent.</p><h4>Impact</h4><p><b>+14.7%</b>higher simulated lift-to-drag ratio with the improved design.</p><span class="hint">Back to picture</span></div>
+    </div><button type="button" aria-expanded="false" aria-label="Overview and impact: Dimpled wind turbine blades"></button></figure>
+  </section>
+  <section class="row wide">
+    <div class="text">
+      <div class="scene" data-s="3"></div>
+      <h3>Pipe-flow meshing and verification</h3>
+      <p>Building a reference mesh for turbulent pipe flow, refined near the wall, and checking that the results do not depend on it.</p>
+    </div>
+    <figure class="card"><div class="turn">
+      <div class="face front"><img src="pipe-mesh.png" width="1048" height="684" loading="lazy" alt="Pipe mesh with polyhedral cells in the core and thin layers at the wall"><span class="hint">See overview and impact</span></div>
+      <div class="face back" aria-hidden="true"><h4>Overview</h4><p>I refined the mesh near the wall, compared mesh sizes, and checked the wall stress against the pressure drop along the pipe.</p><h4>Impact</h4><p><b>0.25%</b>change in wall stress between the two finest meshes. Smooth-pipe results matched the pressure drop to about 1.5%, giving a dependable reference for the wall stress study.</p><span class="hint">Back to picture</span></div>
+    </div><button type="button" aria-expanded="false" aria-label="Overview and impact: Pipe-flow meshing and verification"></button></figure>
+  </section>
+
+  <section id="skills" class="wide sheet" data-s="4"><div class="stop">
+    <h2>Skills</h2>
+    <div class="group">
+      <h3>Simulation</h3>
+      <dl>
+        <div><dt>CFD software</dt><dd>ANSYS Fluent, ParaView</dd></div>
+        <div><dt>Turbulence models</dt><dd>RANS: SST k–ω, Spalart–Allmaras</dd></div>
+        <div><dt>Meshing</dt><dd>Near-wall refinement, y⁺ assessment, polyhedral and C-type meshes</dd></div>
+        <div><dt>Flow analysis</dt><dd>Internal flow, airfoil aerodynamics, wall shear stress</dd></div>
+        <div><dt>Verification</dt><dd>Mesh independence, comparison with analytical and reference solutions</dd></div>
+        <div><dt>Numerical methods</dt><dd>Finite element methods, high performance computing</dd></div>
+      </dl>
+    </div>
+    <div class="group">
+      <h3>Programming and data</h3>
+      <dl>
+        <div><dt>Programming languages</dt><dd>Python, C++, C, MATLAB</dd></div>
+        <div><dt>Python libraries</dt><dd>NumPy, SciPy, pandas, Matplotlib</dd></div>
+        <div><dt>Data analysis</dt><dd>Curve fitting, parameter sweeps, error analysis</dd></div>
+        <div><dt>Machine learning</dt><dd>TensorFlow, machine learning in fluid dynamics</dd></div>
+        <div><dt>Test automation</dt><dd>pytest, Selenium</dd></div>
+      </dl>
+    </div>
+    <div class="group">
+      <h3>Engineering tools</h3>
+      <dl>
+        <div><dt>CAD</dt><dd>SolidWorks, CATIA, Creo</dd></div>
+        <div><dt>System modelling</dt><dd>Simulink</dd></div>
+        <div><dt>Working environment</dt><dd>Linux, LaTeX, Microsoft Office</dd></div>
+      </dl>
+    </div>
+    <div class="group">
+      <h3>Languages</h3>
+      <dl>
+        <div><dt>English</dt><dd>C1 (IELTS)</dd></div>
+        <div><dt>German</dt><dd>A1</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section id="background" class="wide sheet"><div class="stop">
+    <h2>Background</h2>
+    <div class="paths">
+      <div><h3>Experience</h3><ul>
+        <li class="now"><h4>Student Research Assistant</h4><p class="at">Chair of Fluid Mechanics, TU Dresden</p><p class="when">May 2026 to present</p><p>Estimating the stress at pipe walls from sparse velocity data, with Fluent, ParaView and Python.</p></li>
+        <li><h4>QA Analyst</h4><p class="at">IQVIA</p><p class="when">Aug 2022 to Aug 2024</p><p>Tested major software releases and automated tests in Python. Joined as an intern and was later promoted to QA Analyst.</p></li>
+      </ul></div>
+      <div><h3>Education</h3><ul>
+        <li class="now"><h4>MSc Computational Modelling and Simulation</h4><p class="at">TU Dresden, Germany</p><p class="when">Oct 2024 to present</p><p>Computational engineering, with a focus on fluid dynamics, aerodynamics and high performance computing.</p></li>
+        <li><h4>BTech (Honours) Mechanical Engineering</h4><p class="at">APJ Abdul Kalam Technological University, India</p><p class="when">Aug 2018 to Jul 2022</p><p>Thesis on dimpled wind turbine blades. Part of the team that won Best Design Report at the SAEISS Tractor Design Competition 2020.</p></li>
+      </ul></div>
+    </div>
+  </div></section>
+</main>
+
+<footer id="contact">
+  <div id="space" aria-hidden="true"><div id="ring"></div><div id="earth" data-s="5"></div>
+    <div id="rotor"><svg viewBox="-60 -20 120 40"><path d="M-14 0H14" stroke="#13203a" stroke-width="3"/><path d="M-56-9H-18V9H-56ZM18-9H56V9H18Z" fill="#1d4f9f"/><path d="M-43.300-9V9M-30.600-9V9M30.600-9V9M43.300-9V9" stroke="#a9c6ee"/><path d="M-10-12H10V12H-10Z" fill="#fff" stroke="#13203a" stroke-width="2"/></svg></div>
+  </div>
+  <div class="wide"><h2>Get in touch</h2>
+  <dl>
+    <div><dt>Email</dt><dd><a href="mailto:elnavarghesethattil@gmail.com">elnavarghesethattil@gmail.com</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/elna-varghese/">linkedin.com/in/elna-varghese</a></dd></div>
+    <div><dt>Location</dt><dd>Dresden, Germany</dd></div>
+  </dl></div>
+</footer>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{ /* Velocity profile in a pipe, with five samples near the centre */
+  const T=60,B=340,cy=200,h=B-T,x0=130,U=370,u=n=>U*Math.pow(Math.max(0,1-Math.abs(n)),1/7),pts=[];
+  for(let i=0;i<=200;i++){const n=Math.sin((i/100-1)*Math.PI/2);pts.push((x0+u(n)).toFixed(1)+' '+(cy+n*h/2).toFixed(1))}
+  let a='';for(let i=1;i<14;i++){const n=i/7-1,e=x0+u(n)-3;a+=`M${x0} ${cy+n*h/2}H${e.toFixed(1)}m-8-5l8 5-8 5`}
+  const dots=[0,1,2,3,4].map(m=>`<circle cx="${x0+u(m/13)}" cy="${cy-m/13*h/2}" r="6" fill="#1d4f9f" stroke="#fff" stroke-width="1.5"/>`).join('');
+  $('pipe').innerHTML=`<rect width="600" height="400" fill="#fff"/><path d="M40 ${T-22}H560V${T}H40ZM40 ${B}H560V${B+22}H40Z" fill="#c3cddd"/><path d="M40 ${T}H560M40 ${B}H560" stroke="#13203a" stroke-width="2"/><path d="M${x0} ${T}L${pts.join('L')}L${x0} ${B}Z" fill="#eaf0f9"/><path d="${a}" fill="none" stroke="#8fa8d0" stroke-width="1.6"/><path d="M${pts.join('L')}" fill="none" stroke="#13203a" stroke-width="2.5"/><path d="M${x0} ${T}V${B}" stroke="#8fa8d0"/>${dots}`;
+}
+{ /* Schematic C-type mesh around a dimpled NACA 4412 section */
+  const naca=x=>{const m=.04,p=.4,y=x<p?m/p**2*(2*p*x-x*x):m/(1-p)**2*(1-2*p+2*p*x-x*x),h=.6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);return[y+h,y-h]};
+  const c=320,x0=140,y0=208,R=240,cx=.3,N=64,K=17,W=12,end=700,I=[],O=[],lx=x0+cx*c,ph=Math.acos(2*cx-1);
+  const dim=x=>[.3,.38,.46,.54,.62].reduce((a,q)=>a+(Math.abs(x-q)<.024?.013*Math.sqrt(1-((x-q)/.024)**2):0),0);
+  const pt=(x,up,d)=>[x0+x*c,y0-(naca(x)[up?0:1]-(up&&d?dim(x):0))*c],wx=i=>x0+c+(end-x0-c)*(i/W)**1.3;
+  for(let i=W;i>0;i--){I.push([wx(i),y0]);O.push([wx(i),y0+R])}
+  for(let i=0;i<=N;i++){const f=2*Math.PI*i/N,x=.5*(1+Math.cos(f));I.push(pt(x,f>Math.PI));
+    if(f<ph)O.push([x0+x*c,y0+R]);else if(f>2*Math.PI-ph)O.push([x0+x*c,y0-R]);
+    else{const a=Math.PI/2+(f-ph)/(2*Math.PI-2*ph)*Math.PI;O.push([lx+Math.cos(a)*R,y0+Math.sin(a)*R])}}
+  for(let i=1;i<=W;i++){I.push([wx(i),y0]);O.push([wx(i),y0-R])}
+  const at=(i,k)=>{const s=(1.19**k-1)/(1.19**K-1);return I[i].map((v,j)=>(v+(O[i][j]-v)*s).toFixed(1)).join(' ')};
+  let d='';for(let k=1;k<=K;k++)d+='M'+I.map((_,i)=>at(i,k)).join('L');I.forEach((_,i)=>{d+='M'+at(i,0)+'L'+at(i,K)});
+  const foil=[];for(let i=0;i<=400;i++){const f=2*Math.PI*i/400;foil.push(pt(.5*(1+Math.cos(f)),f>Math.PI,true).map(v=>v.toFixed(1)).join(' '))}
+  $('mesh').innerHTML=`<rect width="600" height="400" fill="#fff"/><path d="${d}" fill="none" stroke="#9db0cf" stroke-width=".8"/><path d="M${foil.join('L')}Z" fill="#1d4f9f" stroke="#13203a" stroke-width="1.5"/>`;
+}
+{ /* Project pictures turn over as they scroll past the middle of the screen, or on click */
+  const cards=[...document.querySelectorAll('.card')].map(c=>({c,b:c.querySelector('button'),past:false}));
+  const turn=(o,on)=>{o.c.classList.toggle('on',on);o.b.setAttribute('aria-expanded',on);
+    o.c.querySelector('.back').setAttribute('aria-hidden',!on);o.c.querySelector('.front').setAttribute('aria-hidden',on)};
+  cards.forEach(o=>o.b.addEventListener('click',()=>turn(o,!o.c.classList.contains('on'))));
+  /* two thresholds, so a card never flickers when you stop near the middle */
+  const check=()=>cards.forEach(o=>{const r=o.c.getBoundingClientRect(),m=(r.top+r.height/2)/innerHeight,past=o.past?m<.62:m<.52;
+    if(past!==o.past){o.past=past;turn(o,past)}});
+  if(!still){addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check()}
+}
+{ /* The guiding line: from the portrait, behind each picture, to the contact details */
+  const page=$('page'),drawn=$('drawn'),dot=$('dot');let total=0;
+  const box=e=>{const r=e.getBoundingClientRect(),o=page.getBoundingClientRect();return{x:r.left-o.left+r.width/2,t:r.top-o.top,b:r.bottom-o.top}};
+  const curve=(x1,y1,x2,y2)=>`C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`;
+  const thread=()=>{
+    const k=box($('face')),o=page.getBoundingClientRect(),st=[...document.querySelectorAll('.card,.stop')].map(box);
+    const e=box(document.querySelector('#contact h2'));let x=k.x,y=k.b+14,d=`M${x} ${y}`;
+    if(innerWidth<=800)d+=curve(x,y,16,box($('work')).t+20)+`L16 ${(e.t+e.b)/2}`;
+    else{for(const s of st){d+=curve(x,y,s.x,s.t)+`L${s.x} ${s.b}`;x=s.x;y=s.b}d+=curve(x,y,e.x,e.t-26)}
+    $('faint').setAttribute('d',d);drawn.setAttribute('d',d);total=drawn.getTotalLength();move()};
+  const move=()=>{if(!total)return;const o=page.getBoundingClientRect(),p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight),y=innerHeight*(.6+.4*p)-o.top;
+    let a=0,b=total;for(let i=0;i<16;i++){const m=(a+b)/2;drawn.getPointAtLength(m).y<y?a=m:b=m}
+    drawn.style.strokeDasharray=`${a} ${total+10}`;const q=drawn.getPointAtLength(a);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y)};
+  let queued=false;addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;move()})}},{passive:true});
+  const ro=new ResizeObserver(thread);ro.observe(page);
+}
+/* Particles that take the shape of each subject, placed on the [data-s] elements */
+const VS=`
+attribute vec4 s; uniform float T,A,PX; uniform vec3 P1,P2,S; varying vec3 col; varying float al;
+const float PI=3.14159265;
+/* 0: air flowing round the portrait */
+vec4 flow(vec2 C,float R){
+  float L=A+.3,ln=floor(s.y*52.),rn=fract(sin(ln*91.7+1.3)*437.5),sg=floor(s.x*9.),tr=s.w*s.w,sp=.1+.06*fract(rn*7.),x=mod((sg+rn+.5*fract(sin(ln*17.+sg*53.)*91.))/9.*2.*L+T*sp-tr*.5,2.*L)-L-C.x,g=(ln+.5+(s.z-.5)*.05)/26.-1.,a=pow(abs(g),1.5)*1.7+.004,y=a+R;
+  for(int i=0;i<7;i++){float q=x*x+y*y;y-=(y-R*R*y/q-a)/max(.05,1.-R*R*(x*x-y*y)/(q*q));y=max(y,.001);}
+  float q=x*x+y*y,k=R*R/(q*q);vec2 v=vec2(1.-k*(x*x-y*y),-2.*k*x*y);
+  return vec4(vec2(x,y*sign(g))+C,clamp(length(v)*.42-.1,0.,.75),(.6*(1.-tr)*(1.-tr)+.05)*smoothstep(-A*.25,A*.2,x+C.x)*(A<1.?.5:1.));
+}
+/* 1: wind turbine, coloured by blade speed */
+vec4 turbine(vec2 O,float Z){
+  vec3 q;float h,z=1.;Z*=.64;O.y+=Z*.3;
+  if(s.z<.62){float k=floor(s.z/.20667),r=pow(s.x,.8),c=mix(.19,.035,r)*smoothstep(-.05,.18,r),l=(s.y-.3)*c,tw=mix(.75,.08,r);
+    float th=(s.w-.5)*.3*c*sqrt(max(0.,1.-pow(s.y*2.-1.,2.)));q=vec3(l*cos(tw)-th*sin(tw),.05+r,l*sin(tw)+th*cos(tw));
+    float a=k*2.0944-T*.45;q.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*q.xy;h=.05+r*.9;z=.7;}
+  else if(s.z<.65){float a=s.w*2.*PI,b=s.x*PI;q=vec3(cos(a)*sin(b),sin(a)*sin(b),cos(b))*.075;h=.1;}
+  else if(s.z<.76){float a=s.w*2.*PI,w=mix(.028,.055,s.x);q=vec3(cos(a)*w,-s.x*1.75,sin(a)*w+.12);h=.15;}
+  else{float d=mod(s.x*4.+T*.35,4.)-2.,r=sqrt(s.y)*1.1,a=s.w*2.*PI+max(0.,d)*1.6;q=vec3(cos(a)*r,sin(a)*r,d);h=.4;z=.45*smoothstep(2.,1.,abs(d));}
+  float yw=.62;q.xz=mat2(cos(yw),-sin(yw),sin(yw),cos(yw))*q.xz;q*=Z;
+  return vec4(O+q.xy/(1.+q.z*.22),h,z);
+}
+/* 2: looking down a pipe. Fast in the middle, slow at the wall */
+vec4 pipe(vec2 O,float Z){
+  float r,h,a,d,z=1.;
+  if(s.z<.4){a=floor(s.w*56.)/56.*2.*PI;r=1.;d=floor(s.x*18.)/18.;if(s.y<.6)a=s.w*2.*PI;else d=s.x;h=.03;z=.7;}
+  else{r=sqrt(s.y)*.97;float v=pow(1.-r,.143);d=fract(s.x-T*.06*v);a=s.w*2.*PI+.12*sin(T*.5+d*9.+s.z*30.);h=clamp((v-.58)/.42,0.,1.);z=.8;}
+  float e=mix(1.,4.6,d);z*=smoothstep(0.,.06,d)*smoothstep(1.,.35,d);
+  return vec4(O+vec2(-.12,.05)*Z*(d*3.)/(1.+d*3.)+vec2(cos(a),sin(a))*r*.92*Z/e,h,z);
+}
+/* 3: a rippling mesh */
+vec4 grid(vec2 O,float Z){
+  float x=floor(s.x*34.)/34.*2.-1.,z=s.y*3.4;if(s.z>.5){x=s.x*2.-1.;z=floor(s.y*26.)/26.*3.4;}x*=2.1;
+  float h=.5*sin(x*1.9+T*.45)*cos(z*1.5-T*.35)+.3*sin(x*3.1-z*2.+T*.6),e=1.+z*.45;
+  return vec4(O+Z*vec2(x/e*.78,.62+(-1.25+h*.24)/e),clamp(.4+h*.55,0.,.9),smoothstep(3.4,1.4,z)*.85);
+}
+/* 4 and 5: a light wind, then particles in orbit round the Earth */
+vec4 wind(){
+  float L=A+.3,ln=floor(s.y*40.),rn=fract(sin(ln*91.7+1.3)*437.5),sg=floor(s.x*7.),tr=s.w*s.w,x=mod((sg+rn)/7.*2.*L+T*(.1+.06*rn)-tr*.5,2.*L)-L,y=(ln+.5+(s.z-.5)*.05)/20.-1.;
+  return vec4(x,y*1.05+.06*sin(x*1.6+y*3.)+.03*sin(x*3.7-y*5.),.25,.42*(1.-tr)*(1.-tr)*(A<1.?.45:1.));
+}
+vec4 orbit(vec2 O,float Z){
+  float ln=floor(s.y*30.),rn=fract(sin(ln*91.7+1.3)*437.5),sg=floor(s.x*6.),tr=s.w*s.w,L=A+.3,r=Z/.95+.1+(ln+(s.z-.5)*.06)/30.*2.1;
+  float d=(mod((sg+rn+.4*fract(sin(ln*17.+sg*53.)*91.))/6.*2.*L+T*(.05+.05*rn)-tr*.4,2.*L)-L)/r;
+  vec2 p=O+r*vec2(sin(d),cos(d));
+  return vec4(p,.2,.5*(1.-tr)*(1.-tr)*(A<1.?.35:.55)*smoothstep(.78,.45,r-Z/.95));
+}
+vec4 pick(float i,vec3 p){return i<.5?flow(p.xy,p.z):i<1.5?turbine(p.xy,p.z):i<2.5?pipe(p.xy,p.z):i<3.5?grid(p.xy,p.z):i<4.5?wind():orbit(p.xy,p.z);}
+void main(){
+  vec4 a=pick(S.x,P1),b=pick(S.y,P2);float m=smoothstep(0.,1.,clamp(S.z*1.6-s.w*.6,0.,1.));
+  vec4 p=mix(a,b,m);p.w*=1.-.45*sin(m*PI);p.xy+=sin(m*PI)*.18*vec2(cos(s.x*50.+m*3.),sin(s.x*50.+m*3.))*step(.001,abs(S.x-S.y));
+  vec3 cold=vec3(.10,.27,.60),mid=vec3(.36,.58,.90),hot=vec3(.90,.45,.33);
+  col=p.z<.5?mix(cold,mid,p.z*2.):mix(mid,hot,p.z*2.-1.);float br=fract(s.w*37.+s.x*11.);al=p.w*(.35+.5*br);
+  gl_Position=vec4(p.x/A,p.y,0.,1.);gl_PointSize=PX*(1.+1.2*br*br);
+}`;
+const FS=`precision mediump float;varying vec3 col;varying float al;void main(){float a=al*smoothstep(.5,.2,length(gl_PointCoord-.5));gl_FragColor=vec4(col*a,a);}`;
+const c=$('gl'),g=c.getContext('webgl',{antialias:false});
+if(g){
+  const P=g.createProgram();
+  for(const[t,src]of[[g.VERTEX_SHADER,'precision highp float;'+VS],[g.FRAGMENT_SHADER,FS]]){const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));g.attachShader(P,o)}
+  g.linkProgram(P);g.useProgram(P);
+  let N=innerWidth<800?11000:24000,q=1,slow=0;const D=new Float32Array(N*4).map(Math.random);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,D,g.STATIC_DRAW);
+  const l=g.getAttribLocation(P,'s');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,4,g.FLOAT,false,0,0);
+  const u={};for(const n of['T','A','PX','P1','P2','S'])u[n]=g.getUniformLocation(P,n);
+  g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.clearColor(0,0,0,0);
+  let W=0,H=0,t=20,last=0;
+  const size=()=>{const d=Math.min(2,devicePixelRatio||1)*q;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.viewport(0,0,c.width,c.height);g.uniform1f(u.PX,(W<800?1.7:2)*d)};
+  const an=[...document.querySelectorAll('[data-s]')],sc=an.map(e=>+e.dataset.s);
+  const draw=now=>{
+    const raw=now-last,dt=Math.min(.05,raw/1000);last=now;
+    slow=raw>30&&raw<1000?slow+1:Math.max(0,slow-1);if(slow>12&&N>7000){N=N*.7|0;q=Math.max(.6,q*.85);slow=0;size()}
+    if(!still)t+=dt;
+    const R=an.map(e=>e.getBoundingClientRect()),foot=$('contact').getBoundingClientRect().top,mid=R.map((r,i)=>(sc[i]===5?foot+H*.3:sc[i]===4?r.top+H*.35:r.top+r.height/2)-H/2);
+    let i=0;while(i<mid.length-2&&mid[i+1]<=0)i++;
+    let k=Math.max(0,Math.min(1,-mid[i]/(mid[i+1]-mid[i])));k=Math.max(0,Math.min(1,(k-.25)/.5));
+    const pos=j=>{const r=R[j];return[((r.left+r.width/2)/W*2-1)*W/H,1-(r.top+r.height*(sc[j]?.5:.46))/H*2,sc[j]?Math.min(r.height,r.width*.95)/H:r.width/H*.62]};
+    g.uniform1f(u.T,t);g.uniform1f(u.A,W/H);
+    g.uniform3f(u.P1,...pos(i));g.uniform3f(u.P2,...pos(i+1));g.uniform3f(u.S,sc[i],sc[i+1],k);
+    g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.POINTS,0,N);requestAnimationFrame(draw)};
+  const ro=new ResizeObserver(size);ro.observe(c);size();requestAnimationFrame(draw);
+}
+}
+</script>
+</body>
+</html>
